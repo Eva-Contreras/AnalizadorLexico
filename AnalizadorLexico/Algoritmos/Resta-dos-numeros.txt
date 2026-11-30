@@ -1,0 +1,13 @@
+ENT A = 0;
+ENT B = 0;
+ENT R = 0;
+
+IMPRIMIR ("Ingresa el primer numero:");
+LEER (A);
+
+IMPRIMIR ("Ingresa el segundo numero:");
+LEER (B);
+
+R = A - B;
+
+IMPRIMIR ("La resta es:" + R);

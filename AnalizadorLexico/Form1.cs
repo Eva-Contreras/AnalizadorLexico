@@ -12,6 +12,7 @@ namespace AnalizadorLexico
         private AnalizadorSintactico _sintactico = new();
         private AnalizadorSemantico _semantico = new();
         private List<Cuadruplo> _codigoIntermedioOriginal = new();
+        private List<Cuadruplo> _codigoIntermedioOptimizado = new();
 
         public Form1()
         {
@@ -25,6 +26,8 @@ namespace AnalizadorLexico
             btnSintaxis.Click += btnSintaxis_Click;
             btnGenerar.Click += btnGenerar_Click;
             btnOptimizar.Click += btnOptimizar_Click;
+            btnCodigoEnsamblador.Click += btnCodigoEnsamblador_Click;
+            btnDescargarAsm.Click += btnDescargarAsm_Click;
 
 
             // Configuracion del editor de codigo.
@@ -58,6 +61,11 @@ namespace AnalizadorLexico
                 return;
             }
 
+            EjecutarOptimizacion();
+        }
+
+        private bool EjecutarOptimizacion()
+        {
             try
             {
                 List<Cuadruplo> codigoOriginalCopia = _codigoIntermedioOriginal.Select(c => new Cuadruplo
@@ -70,6 +78,7 @@ namespace AnalizadorLexico
                 }).ToList();
                 Optimizacion optimizador = new();
                 List<Cuadruplo> codigoOptimizado = optimizador.Optimizar(codigoOriginalCopia);
+                _codigoIntermedioOptimizado = codigoOptimizado;
                 CodigoIntermedio generadorOptimizado = new();
                 generadorOptimizado.GenerarDesdeCuadruplos(codigoOptimizado);
 
@@ -80,11 +89,64 @@ namespace AnalizadorLexico
                 rtxNotacionPolacaInversaOpt.Text = generadorOptimizado.NotacionPostfija;
                 rtxInformeOptimizacion.Text = string.Join(Environment.NewLine, optimizador.LogOptimizacion);
                 tabControl1.SelectedTab = tabPageOptimizacion;
+                return true;
             }
             catch (InvalidOperationException ex)
             {
                 MessageBox.Show(ex.Message, "No se pudo optimizar el IR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                tabControl1.SelectedTab = tabPageOptimizacion;
+                return false;
             }
+        }
+
+        private void btnCodigoEnsamblador_Click(object? sender, EventArgs e)
+        {
+            // Se ejecutan automáticamente todas las etapas previas; si una falla, se muestra su pestaña.
+            try
+            {
+                if (!EjecutarGeneracionIntermedia(false))
+                    return;
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Error en el código intermedio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                tabControl1.SelectedTab = tabPage4;
+                return;
+            }
+
+            if (!EjecutarOptimizacion())
+                return;
+
+            GeneradorCodigoEnsamblador generador = new();
+            string ensamblador = generador.Generar(_codigoIntermedioOptimizado, _semantico.TablaSimbolosFinal);
+
+            if (generador.Advertencias.Count > 0)
+            {
+                MessageBox.Show(
+                    "No se pudo generar el código ensamblador porque hay instrucciones que aún no se pueden traducir:" + Environment.NewLine + Environment.NewLine +
+                    string.Join(Environment.NewLine, generador.Advertencias),
+                    "Código ensamblador", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                tabControl1.SelectedTab = tabPage5;
+                return;
+            }
+
+            rtxFuenteAsm.Text = rtxPrograma.Text;
+            rtxEnsambladorAsm.Text = ensamblador;
+            btnDescargarAsm.Enabled = true;
+            tabControl1.SelectedTab = tabPage5;
+        }
+
+        private void btnDescargarAsm_Click(object? sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(rtxEnsambladorAsm.Text))
+                return;
+
+            using SaveFileDialog sfd = new();
+            sfd.Filter = "Archivos de ensamblador|*.asm";
+            sfd.FileName = "programa.asm";
+
+            if (sfd.ShowDialog() == DialogResult.OK)
+                File.WriteAllText(sfd.FileName, rtxEnsambladorAsm.Text, System.Text.Encoding.ASCII);
         }
 
         // ========================================================
@@ -92,6 +154,12 @@ namespace AnalizadorLexico
         // ========================================================
 
         private void btnGenerar_Click(object? sender, EventArgs e)
+        {
+            EjecutarGeneracionIntermedia(true);
+        }
+
+        // Ejecuta léxico, sintáctico, semántico y código intermedio. Devuelve false si alguna etapa falla.
+        private bool EjecutarGeneracionIntermedia(bool mostrarExito)
         {
             if (string.IsNullOrWhiteSpace(rtxPrograma.Text))
             {
@@ -102,7 +170,7 @@ namespace AnalizadorLexico
                     MessageBoxIcon.Warning
                 );
 
-                return;
+                return false;
             }
 
             string texto = rtxPrograma.Text.Trim();
@@ -164,7 +232,7 @@ namespace AnalizadorLexico
 
                 tabControl1.SelectedTab = tabPage1;
 
-                return;
+                return false;
             }
 
             // ====================================================
@@ -200,7 +268,7 @@ namespace AnalizadorLexico
 
                 tabControl1.SelectedTab = tabPage2;
 
-                return;
+                return false;
             }
 
             rtxSintaxis.SelectionColor = Color.Green;
@@ -247,7 +315,7 @@ namespace AnalizadorLexico
 
                 tabControl1.SelectedTab = tabPage3;
 
-                return;
+                return false;
             }
 
             richTextBox1.SelectionColor = Color.Green;
@@ -354,7 +422,7 @@ namespace AnalizadorLexico
                     MessageBoxIcon.Information
                 );
             }
-            else
+            else if (mostrarExito)
             {
                 MessageBox.Show(
                     "Se generaron las representaciones intermedias correctamente.",
@@ -365,6 +433,7 @@ namespace AnalizadorLexico
             }
 
             tabControl1.SelectedTab = tabPage4;
+            return cuadruplos.Count > 0;
         }
 
         // ========================================================
@@ -376,6 +445,10 @@ namespace AnalizadorLexico
             dgvCuadruplos.Rows.Clear();
             dgvTriplos.Rows.Clear();
             _codigoIntermedioOriginal.Clear();
+            _codigoIntermedioOptimizado = new();
+            rtxFuenteAsm.Clear();
+            rtxEnsambladorAsm.Clear();
+            btnDescargarAsm.Enabled = false;
             rtxCodigoTresDireccionesOpt.Clear();
             rtxCodigoPOpt.Clear();
             rtxNotacionPolacaOpt.Clear();

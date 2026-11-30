@@ -1,0 +1,9 @@
+ENT SUMA = 0;
+ENT C = 1;
+
+PARA (ENT C = 1; C <= 10; C = C + 1)
+{
+    SUMA = SUMA + C;
+}
+
+IMPRIMIR ("La suma total es:" + SUMA);

@@ -1,0 +1,12 @@
+ENT N = 0;
+ENT C = 1;
+ENT R = 0;
+
+IMPRIMIR ("Ingresa un numero:");
+LEER (N);
+
+PARA (ENT C = 1; C <= 10; C = C + 1)
+{
+    R = N * C;
+    IMPRIMIR (R);
+}

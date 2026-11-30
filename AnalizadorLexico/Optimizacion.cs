@@ -58,10 +58,17 @@ namespace AnalizadorLexico
             {
                 var c = codigo[i];
 
-                if (c.Operador is "LABEL" or "GOTO" or "IF_FALSE" or "IF_TRUE")
+                if (c.Operador is "LABEL" or "GOTO" or "IF_FALSE" or "IF_TRUE" or "CALL")
                 {
                     constantes.Clear();
                     origenes.Clear();
+                }
+
+                if (c.Operador == "READ")
+                {
+                    constantes.Remove(c.Argumento1);
+                    origenes.Remove(c.Argumento1);
+                    continue;
                 }
 
                 string argumentoOriginal1 = c.Argumento1;
@@ -70,12 +77,12 @@ namespace AnalizadorLexico
                 string expresionOriginal2 = ObtenerExpresion(argumentoOriginal2, origenes);
                 bool plegadoConstante = false;
 
-                if (constantes.TryGetValue(c.Argumento1, out string? constante1))
+                if (UsaArgumento1ComoValor(c.Operador) && constantes.TryGetValue(c.Argumento1, out string? constante1))
                 {
                     c.Argumento1 = constante1;
                     LogOptimizacion.Add($"[Local] Propagación de constantes: se reemplazó '{argumentoOriginal1}' por '{constante1}'.");
                 }
-                if (constantes.TryGetValue(c.Argumento2, out string? constante2))
+                if (UsaArgumento2ComoValor(c.Operador) && constantes.TryGetValue(c.Argumento2, out string? constante2))
                 {
                     c.Argumento2 = constante2;
                     LogOptimizacion.Add($"[Local] Propagación de constantes: se reemplazó '{argumentoOriginal2}' por '{constante2}'.");
@@ -147,11 +154,6 @@ namespace AnalizadorLexico
                     {
                         LogOptimizacion.Add($"[Local] Simplificación algebraica: 1 * {c.Argumento2} → {c.Argumento2}");
                         c.Operador = "="; c.Argumento1 = c.Argumento2; c.Argumento2 = "_";
-                    }
-                    else if (c.Operador == "+" && c.Argumento2 == "0")
-                    {
-                        LogOptimizacion.Add($"[Local] Simplificación algebraica: {c.Argumento1} + 0 → {c.Argumento1}");
-                        c.Operador = "="; c.Argumento2 = "_";
                     }
                     else if (c.Operador == "-" && c.Argumento2 == "0")
                     {
@@ -266,17 +268,18 @@ namespace AnalizadorLexico
                     {
                         var sig = codigo[j];
 
-                        // Si modifican 'destino', dejamos de propagar (por seguridad)
-                        if (sig.Resultado == destino)
+                        // La copia solo es válida mientras origen y destino no cambien y no haya saltos.
+                        if (sig.Operador is "LABEL" or "GOTO" or "IF_FALSE" or "IF_TRUE" or "CALL" ||
+                            sig.Resultado == destino || sig.Resultado == origen ||
+                            (sig.Operador == "READ" && (sig.Argumento1 == destino || sig.Argumento1 == origen)))
                             break;
 
-                        // Si usa 'destino', lo cambiamos por 'origen'
-                        if (sig.Argumento1 == destino)
+                        if (UsaArgumento1ComoValor(sig.Operador) && sig.Argumento1 == destino)
                         {
                             sig.Argumento1 = origen;
                             LogOptimizacion.Add($"[Global] Propagación de copias: se reemplazó '{destino}' por '{origen}'.");
                         }
-                        if (sig.Argumento2 == destino)
+                        if (UsaArgumento2ComoValor(sig.Operador) && sig.Argumento2 == destino)
                         {
                             sig.Argumento2 = origen;
                             LogOptimizacion.Add($"[Global] Propagación de copias: se reemplazó '{destino}' por '{origen}'.");
@@ -308,7 +311,8 @@ namespace AnalizadorLexico
                         }
                     }
 
-                    if (posGOTO > i)
+                    if (posGOTO > i && !codigo.Skip(i + 1).Take(posGOTO - i - 1)
+                        .Any(c => c.Operador is "READ" or "CALL"))
                     {
                         // Buscar operaciones aritméticas dentro del bucle
                         for (int j = i + 1; j < posGOTO; j++)
@@ -347,6 +351,15 @@ namespace AnalizadorLexico
                 }
             }
         }
+
+        private static bool UsaArgumento1ComoValor(string op) => op is
+            "=" or "NEG" or "NOT" or "POS" or "+" or "-" or "*" or "/" or "%" or "^" or
+            ">" or "<" or ">=" or "<=" or "==" or "!=" or "AND" or "OR" or
+            "IF_FALSE" or "IF_TRUE" or "PRINT" or "PARAM" or "RETURN";
+
+        private static bool UsaArgumento2ComoValor(string op) => op is
+            "+" or "-" or "*" or "/" or "%" or "^" or
+            ">" or "<" or ">=" or "<=" or "==" or "!=" or "AND" or "OR";
 
         private bool EsOperadorAritmetico(string op) => op == "+" || op == "-" || op == "*" || op == "/";
 

@@ -97,20 +97,6 @@
             label3 = new Label();
             pictureBox3 = new PictureBox();
             tabPage4 = new TabPage();
-            tabPageOptimizacion = new TabPage();
-            tableLayoutOptimizacion = new TableLayoutPanel();
-            panelAccionesOptimizacion = new FlowLayoutPanel();
-            btnOptimizar = new Button();
-            groupCodigoTresDireccionesOpt = new GroupBox();
-            rtxCodigoTresDireccionesOpt = new RichTextBox();
-            groupCodigoPOpt = new GroupBox();
-            rtxCodigoPOpt = new RichTextBox();
-            groupNotacionPolacaOpt = new GroupBox();
-            rtxNotacionPolacaOpt = new RichTextBox();
-            groupNotacionPolacaInversaOpt = new GroupBox();
-            rtxNotacionPolacaInversaOpt = new RichTextBox();
-            groupInformeOptimizacion = new GroupBox();
-            rtxInformeOptimizacion = new RichTextBox();
             groupBox4 = new GroupBox();
             label7 = new Label();
             richTextBox6 = new RichTextBox();
@@ -137,6 +123,27 @@
             btnGenerar = new Button();
             label6 = new Label();
             pictureBox4 = new PictureBox();
+            tabPageOptimizacion = new TabPage();
+            tableLayoutOptimizacion = new TableLayoutPanel();
+            panelAccionesOptimizacion = new FlowLayoutPanel();
+            btnOptimizar = new Button();
+            groupCodigoTresDireccionesOpt = new GroupBox();
+            rtxCodigoTresDireccionesOpt = new RichTextBox();
+            groupCodigoPOpt = new GroupBox();
+            rtxCodigoPOpt = new RichTextBox();
+            groupNotacionPolacaOpt = new GroupBox();
+            rtxNotacionPolacaOpt = new RichTextBox();
+            groupNotacionPolacaInversaOpt = new GroupBox();
+            rtxNotacionPolacaInversaOpt = new RichTextBox();
+            groupInformeOptimizacion = new GroupBox();
+            rtxInformeOptimizacion = new RichTextBox();
+            tabPage5 = new TabPage();
+            btnCodigoEnsamblador = new Button();
+            btnDescargarAsm = new Button();
+            lblFuenteAsm = new Label();
+            lblEnsambladorAsm = new Label();
+            rtxFuenteAsm = new RichTextBox();
+            rtxEnsambladorAsm = new RichTextBox();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSimbolos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvErrores).BeginInit();
@@ -157,6 +164,15 @@
             ((System.ComponentModel.ISupportInitialize)dgvTriplos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvCuadruplos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
+            tabPageOptimizacion.SuspendLayout();
+            tableLayoutOptimizacion.SuspendLayout();
+            panelAccionesOptimizacion.SuspendLayout();
+            groupCodigoTresDireccionesOpt.SuspendLayout();
+            groupCodigoPOpt.SuspendLayout();
+            groupNotacionPolacaOpt.SuspendLayout();
+            groupNotacionPolacaInversaOpt.SuspendLayout();
+            groupInformeOptimizacion.SuspendLayout();
+            tabPage5.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
@@ -455,7 +471,7 @@
             // pictureBox1
             // 
             pictureBox1.BorderStyle = BorderStyle.FixedSingle;
-            pictureBox1.Image = Properties.Resources.Logo;
+            pictureBox1.Image = global::AnalizadorLexico.Properties.Resources.Logo;
             pictureBox1.Location = new Point(59, 10);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(82, 75);
@@ -559,6 +575,7 @@
             tabControl1.Controls.Add(tabPage3);
             tabControl1.Controls.Add(tabPage4);
             tabControl1.Controls.Add(tabPageOptimizacion);
+            tabControl1.Controls.Add(tabPage5);
             tabControl1.Location = new Point(13, 13);
             tabControl1.Margin = new Padding(4, 5, 4, 5);
             tabControl1.Name = "tabControl1";
@@ -583,7 +600,7 @@
             // pictureBox2
             // 
             pictureBox2.BorderStyle = BorderStyle.FixedSingle;
-            pictureBox2.Image = Properties.Resources.Logo;
+            pictureBox2.Image = global::AnalizadorLexico.Properties.Resources.Logo;
             pictureBox2.Location = new Point(13, 8);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(93, 87);
@@ -828,7 +845,7 @@
             // pictureBox3
             // 
             pictureBox3.BorderStyle = BorderStyle.FixedSingle;
-            pictureBox3.Image = Properties.Resources.Logo;
+            pictureBox3.Image = global::AnalizadorLexico.Properties.Resources.Logo;
             pictureBox3.Location = new Point(17, 17);
             pictureBox3.Name = "pictureBox3";
             pictureBox3.Size = new Size(82, 75);
@@ -848,148 +865,9 @@
             tabPage4.Size = new Size(1136, 915);
             tabPage4.TabIndex = 3;
             tabPage4.Text = "Código Intermedio";
-            //
-            // tabPageOptimizacion
-            //
-            tabPageOptimizacion.BackColor = SystemColors.GradientActiveCaption;
-            tabPageOptimizacion.Controls.Add(tableLayoutOptimizacion);
-            tabPageOptimizacion.Location = new Point(4, 34);
-            tabPageOptimizacion.Name = "tabPageOptimizacion";
-            tabPageOptimizacion.Padding = new Padding(3);
-            tabPageOptimizacion.Size = new Size(1136, 915);
-            tabPageOptimizacion.TabIndex = 4;
-            tabPageOptimizacion.Text = "Optimización";
-            //
-            //
-            // tableLayoutOptimizacion
-            //
-            tableLayoutOptimizacion.ColumnCount = 2;
-            tableLayoutOptimizacion.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutOptimizacion.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutOptimizacion.RowCount = 4;
-            tableLayoutOptimizacion.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
-            tableLayoutOptimizacion.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutOptimizacion.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutOptimizacion.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
-            tableLayoutOptimizacion.Controls.Add(panelAccionesOptimizacion, 0, 0);
-            tableLayoutOptimizacion.Controls.Add(groupCodigoTresDireccionesOpt, 0, 1);
-            tableLayoutOptimizacion.Controls.Add(groupCodigoPOpt, 1, 1);
-            tableLayoutOptimizacion.Controls.Add(groupNotacionPolacaOpt, 0, 2);
-            tableLayoutOptimizacion.Controls.Add(groupNotacionPolacaInversaOpt, 1, 2);
-            tableLayoutOptimizacion.Controls.Add(groupInformeOptimizacion, 0, 3);
-            tableLayoutOptimizacion.SetColumnSpan(groupInformeOptimizacion, 2);
-            tableLayoutOptimizacion.Dock = DockStyle.Fill;
-            tableLayoutOptimizacion.Name = "tableLayoutOptimizacion";
-            tableLayoutOptimizacion.Padding = new Padding(6);
-            tableLayoutOptimizacion.TabIndex = 0;
-            //
-            // panelAccionesOptimizacion
-            //
-            panelAccionesOptimizacion.Controls.Add(btnOptimizar);
-            panelAccionesOptimizacion.Dock = DockStyle.Fill;
-            panelAccionesOptimizacion.FlowDirection = FlowDirection.LeftToRight;
-            panelAccionesOptimizacion.Name = "panelAccionesOptimizacion";
-            panelAccionesOptimizacion.WrapContents = false;
-            //
-            //
-            // btnOptimizar
-            //
-            btnOptimizar.Enabled = false;
-            btnOptimizar.Margin = new Padding(3, 3, 12, 3);
-            btnOptimizar.Name = "btnOptimizar";
-            btnOptimizar.Size = new Size(130, 35);
-            btnOptimizar.TabIndex = 0;
-            btnOptimizar.Text = "Optimizar";
-            btnOptimizar.UseVisualStyleBackColor = true;
-            //
-            //
-            // groupCodigoTresDireccionesOpt
-            //
-            groupCodigoTresDireccionesOpt.Controls.Add(rtxCodigoTresDireccionesOpt);
-            groupCodigoTresDireccionesOpt.Dock = DockStyle.Fill;
-            groupCodigoTresDireccionesOpt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            groupCodigoTresDireccionesOpt.Name = "groupCodigoTresDireccionesOpt";
-            groupCodigoTresDireccionesOpt.Padding = new Padding(8);
-            groupCodigoTresDireccionesOpt.Text = "Cuádruplos optimizados";
-            //
-            // rtxCodigoTresDireccionesOpt
-            //
-            rtxCodigoTresDireccionesOpt.Dock = DockStyle.Fill;
-            rtxCodigoTresDireccionesOpt.Font = new Font("Consolas", 9F);
-            rtxCodigoTresDireccionesOpt.ReadOnly = true;
-            rtxCodigoTresDireccionesOpt.ScrollBars = RichTextBoxScrollBars.Both;
-            rtxCodigoTresDireccionesOpt.WordWrap = false;
-            //
-            // groupCodigoPOpt
-            //
-            groupCodigoPOpt.Controls.Add(rtxCodigoPOpt);
-            groupCodigoPOpt.Dock = DockStyle.Fill;
-            groupCodigoPOpt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            groupCodigoPOpt.Name = "groupCodigoPOpt";
-            groupCodigoPOpt.Padding = new Padding(8);
-            groupCodigoPOpt.Text = "Código P";
-            //
-            // rtxCodigoPOpt
-            //
-            rtxCodigoPOpt.Dock = DockStyle.Fill;
-            rtxCodigoPOpt.Font = new Font("Consolas", 9F);
-            rtxCodigoPOpt.ReadOnly = true;
-            rtxCodigoPOpt.ScrollBars = RichTextBoxScrollBars.Both;
-            rtxCodigoPOpt.WordWrap = false;
-            //
-            // groupNotacionPolacaOpt
-            //
-            groupNotacionPolacaOpt.Controls.Add(rtxNotacionPolacaOpt);
-            groupNotacionPolacaOpt.Dock = DockStyle.Fill;
-            groupNotacionPolacaOpt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            groupNotacionPolacaOpt.Name = "groupNotacionPolacaOpt";
-            groupNotacionPolacaOpt.Padding = new Padding(8);
-            groupNotacionPolacaOpt.Text = "Notación polaca";
-            //
-            // rtxNotacionPolacaOpt
-            //
-            rtxNotacionPolacaOpt.Dock = DockStyle.Fill;
-            rtxNotacionPolacaOpt.Font = new Font("Consolas", 9F);
-            rtxNotacionPolacaOpt.ReadOnly = true;
-            rtxNotacionPolacaOpt.ScrollBars = RichTextBoxScrollBars.Both;
-            rtxNotacionPolacaOpt.WordWrap = false;
-            //
-            // groupNotacionPolacaInversaOpt
-            //
-            groupNotacionPolacaInversaOpt.Controls.Add(rtxNotacionPolacaInversaOpt);
-            groupNotacionPolacaInversaOpt.Dock = DockStyle.Fill;
-            groupNotacionPolacaInversaOpt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            groupNotacionPolacaInversaOpt.Name = "groupNotacionPolacaInversaOpt";
-            groupNotacionPolacaInversaOpt.Padding = new Padding(8);
-            groupNotacionPolacaInversaOpt.Text = "Notación polaca inversa";
-            //
-            // rtxNotacionPolacaInversaOpt
-            //
-            rtxNotacionPolacaInversaOpt.Dock = DockStyle.Fill;
-            rtxNotacionPolacaInversaOpt.Font = new Font("Consolas", 9F);
-            rtxNotacionPolacaInversaOpt.ReadOnly = true;
-            rtxNotacionPolacaInversaOpt.ScrollBars = RichTextBoxScrollBars.Both;
-            rtxNotacionPolacaInversaOpt.WordWrap = false;
-            //
-            // groupInformeOptimizacion
-            //
-            groupInformeOptimizacion.Controls.Add(rtxInformeOptimizacion);
-            groupInformeOptimizacion.Dock = DockStyle.Fill;
-            groupInformeOptimizacion.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            groupInformeOptimizacion.Name = "groupInformeOptimizacion";
-            groupInformeOptimizacion.Padding = new Padding(8);
-            groupInformeOptimizacion.Text = "Informe de optimización";
-            //
-            // rtxInformeOptimizacion
-            //
-            rtxInformeOptimizacion.Dock = DockStyle.Fill;
-            rtxInformeOptimizacion.Font = new Font("Consolas", 9F);
-            rtxInformeOptimizacion.ReadOnly = true;
-            rtxInformeOptimizacion.ScrollBars = RichTextBoxScrollBars.Both;
-            rtxInformeOptimizacion.WordWrap = true;
-            //
+            // 
             // groupBox4
-            //
+            // 
             groupBox4.BackColor = SystemColors.GradientInactiveCaption;
             groupBox4.Controls.Add(label7);
             groupBox4.Controls.Add(richTextBox6);
@@ -1267,13 +1145,273 @@
             // pictureBox4
             // 
             pictureBox4.BorderStyle = BorderStyle.FixedSingle;
-            pictureBox4.Image = Properties.Resources.Logo;
+            pictureBox4.Image = global::AnalizadorLexico.Properties.Resources.Logo;
             pictureBox4.Location = new Point(8, 8);
             pictureBox4.Name = "pictureBox4";
             pictureBox4.Size = new Size(82, 75);
             pictureBox4.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox4.TabIndex = 9;
             pictureBox4.TabStop = false;
+            // 
+            // tabPageOptimizacion
+            // 
+            tabPageOptimizacion.BackColor = SystemColors.GradientActiveCaption;
+            tabPageOptimizacion.Controls.Add(tableLayoutOptimizacion);
+            tabPageOptimizacion.Location = new Point(4, 34);
+            tabPageOptimizacion.Name = "tabPageOptimizacion";
+            tabPageOptimizacion.Padding = new Padding(3);
+            tabPageOptimizacion.Size = new Size(1136, 915);
+            tabPageOptimizacion.TabIndex = 4;
+            tabPageOptimizacion.Text = "Optimización";
+            // 
+            // tableLayoutOptimizacion
+            // 
+            tableLayoutOptimizacion.ColumnCount = 2;
+            tableLayoutOptimizacion.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutOptimizacion.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutOptimizacion.Controls.Add(panelAccionesOptimizacion, 0, 0);
+            tableLayoutOptimizacion.Controls.Add(groupCodigoTresDireccionesOpt, 0, 1);
+            tableLayoutOptimizacion.Controls.Add(groupCodigoPOpt, 1, 1);
+            tableLayoutOptimizacion.Controls.Add(groupNotacionPolacaOpt, 0, 2);
+            tableLayoutOptimizacion.Controls.Add(groupNotacionPolacaInversaOpt, 1, 2);
+            tableLayoutOptimizacion.Controls.Add(groupInformeOptimizacion, 0, 3);
+            tableLayoutOptimizacion.Dock = DockStyle.Fill;
+            tableLayoutOptimizacion.Location = new Point(3, 3);
+            tableLayoutOptimizacion.Name = "tableLayoutOptimizacion";
+            tableLayoutOptimizacion.Padding = new Padding(6);
+            tableLayoutOptimizacion.RowCount = 4;
+            tableLayoutOptimizacion.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            tableLayoutOptimizacion.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutOptimizacion.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutOptimizacion.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
+            tableLayoutOptimizacion.Size = new Size(1130, 909);
+            tableLayoutOptimizacion.TabIndex = 0;
+            // 
+            // panelAccionesOptimizacion
+            // 
+            panelAccionesOptimizacion.Controls.Add(btnOptimizar);
+            panelAccionesOptimizacion.Dock = DockStyle.Fill;
+            panelAccionesOptimizacion.Location = new Point(9, 9);
+            panelAccionesOptimizacion.Name = "panelAccionesOptimizacion";
+            panelAccionesOptimizacion.Size = new Size(553, 42);
+            panelAccionesOptimizacion.TabIndex = 0;
+            panelAccionesOptimizacion.WrapContents = false;
+            // 
+            // btnOptimizar
+            // 
+            btnOptimizar.Enabled = false;
+            btnOptimizar.Location = new Point(3, 3);
+            btnOptimizar.Margin = new Padding(3, 3, 12, 3);
+            btnOptimizar.Name = "btnOptimizar";
+            btnOptimizar.Size = new Size(130, 35);
+            btnOptimizar.TabIndex = 0;
+            btnOptimizar.Text = "Optimizar";
+            btnOptimizar.UseVisualStyleBackColor = true;
+            // 
+            // groupCodigoTresDireccionesOpt
+            // 
+            groupCodigoTresDireccionesOpt.Controls.Add(rtxCodigoTresDireccionesOpt);
+            groupCodigoTresDireccionesOpt.Dock = DockStyle.Fill;
+            groupCodigoTresDireccionesOpt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            groupCodigoTresDireccionesOpt.Location = new Point(9, 57);
+            groupCodigoTresDireccionesOpt.Name = "groupCodigoTresDireccionesOpt";
+            groupCodigoTresDireccionesOpt.Padding = new Padding(8);
+            groupCodigoTresDireccionesOpt.Size = new Size(553, 358);
+            groupCodigoTresDireccionesOpt.TabIndex = 1;
+            groupCodigoTresDireccionesOpt.TabStop = false;
+            groupCodigoTresDireccionesOpt.Text = "Cuádruplos optimizados";
+            // 
+            // rtxCodigoTresDireccionesOpt
+            // 
+            rtxCodigoTresDireccionesOpt.Dock = DockStyle.Fill;
+            rtxCodigoTresDireccionesOpt.Font = new Font("Consolas", 9F);
+            rtxCodigoTresDireccionesOpt.Location = new Point(8, 32);
+            rtxCodigoTresDireccionesOpt.Name = "rtxCodigoTresDireccionesOpt";
+            rtxCodigoTresDireccionesOpt.ReadOnly = true;
+            rtxCodigoTresDireccionesOpt.Size = new Size(537, 318);
+            rtxCodigoTresDireccionesOpt.TabIndex = 0;
+            rtxCodigoTresDireccionesOpt.Text = "";
+            rtxCodigoTresDireccionesOpt.WordWrap = false;
+            // 
+            // groupCodigoPOpt
+            // 
+            groupCodigoPOpt.Controls.Add(rtxCodigoPOpt);
+            groupCodigoPOpt.Dock = DockStyle.Fill;
+            groupCodigoPOpt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            groupCodigoPOpt.Location = new Point(568, 57);
+            groupCodigoPOpt.Name = "groupCodigoPOpt";
+            groupCodigoPOpt.Padding = new Padding(8);
+            groupCodigoPOpt.Size = new Size(553, 358);
+            groupCodigoPOpt.TabIndex = 2;
+            groupCodigoPOpt.TabStop = false;
+            groupCodigoPOpt.Text = "Código P";
+            // 
+            // rtxCodigoPOpt
+            // 
+            rtxCodigoPOpt.Dock = DockStyle.Fill;
+            rtxCodigoPOpt.Font = new Font("Consolas", 9F);
+            rtxCodigoPOpt.Location = new Point(8, 32);
+            rtxCodigoPOpt.Name = "rtxCodigoPOpt";
+            rtxCodigoPOpt.ReadOnly = true;
+            rtxCodigoPOpt.Size = new Size(537, 318);
+            rtxCodigoPOpt.TabIndex = 0;
+            rtxCodigoPOpt.Text = "";
+            rtxCodigoPOpt.WordWrap = false;
+            // 
+            // groupNotacionPolacaOpt
+            // 
+            groupNotacionPolacaOpt.Controls.Add(rtxNotacionPolacaOpt);
+            groupNotacionPolacaOpt.Dock = DockStyle.Fill;
+            groupNotacionPolacaOpt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            groupNotacionPolacaOpt.Location = new Point(9, 421);
+            groupNotacionPolacaOpt.Name = "groupNotacionPolacaOpt";
+            groupNotacionPolacaOpt.Padding = new Padding(8);
+            groupNotacionPolacaOpt.Size = new Size(553, 358);
+            groupNotacionPolacaOpt.TabIndex = 3;
+            groupNotacionPolacaOpt.TabStop = false;
+            groupNotacionPolacaOpt.Text = "Notación polaca";
+            // 
+            // rtxNotacionPolacaOpt
+            // 
+            rtxNotacionPolacaOpt.Dock = DockStyle.Fill;
+            rtxNotacionPolacaOpt.Font = new Font("Consolas", 9F);
+            rtxNotacionPolacaOpt.Location = new Point(8, 32);
+            rtxNotacionPolacaOpt.Name = "rtxNotacionPolacaOpt";
+            rtxNotacionPolacaOpt.ReadOnly = true;
+            rtxNotacionPolacaOpt.Size = new Size(537, 318);
+            rtxNotacionPolacaOpt.TabIndex = 0;
+            rtxNotacionPolacaOpt.Text = "";
+            rtxNotacionPolacaOpt.WordWrap = false;
+            // 
+            // groupNotacionPolacaInversaOpt
+            // 
+            groupNotacionPolacaInversaOpt.Controls.Add(rtxNotacionPolacaInversaOpt);
+            groupNotacionPolacaInversaOpt.Dock = DockStyle.Fill;
+            groupNotacionPolacaInversaOpt.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            groupNotacionPolacaInversaOpt.Location = new Point(568, 421);
+            groupNotacionPolacaInversaOpt.Name = "groupNotacionPolacaInversaOpt";
+            groupNotacionPolacaInversaOpt.Padding = new Padding(8);
+            groupNotacionPolacaInversaOpt.Size = new Size(553, 358);
+            groupNotacionPolacaInversaOpt.TabIndex = 4;
+            groupNotacionPolacaInversaOpt.TabStop = false;
+            groupNotacionPolacaInversaOpt.Text = "Notación polaca inversa";
+            // 
+            // rtxNotacionPolacaInversaOpt
+            // 
+            rtxNotacionPolacaInversaOpt.Dock = DockStyle.Fill;
+            rtxNotacionPolacaInversaOpt.Font = new Font("Consolas", 9F);
+            rtxNotacionPolacaInversaOpt.Location = new Point(8, 32);
+            rtxNotacionPolacaInversaOpt.Name = "rtxNotacionPolacaInversaOpt";
+            rtxNotacionPolacaInversaOpt.ReadOnly = true;
+            rtxNotacionPolacaInversaOpt.Size = new Size(537, 318);
+            rtxNotacionPolacaInversaOpt.TabIndex = 0;
+            rtxNotacionPolacaInversaOpt.Text = "";
+            rtxNotacionPolacaInversaOpt.WordWrap = false;
+            // 
+            // groupInformeOptimizacion
+            // 
+            tableLayoutOptimizacion.SetColumnSpan(groupInformeOptimizacion, 2);
+            groupInformeOptimizacion.Controls.Add(rtxInformeOptimizacion);
+            groupInformeOptimizacion.Dock = DockStyle.Fill;
+            groupInformeOptimizacion.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            groupInformeOptimizacion.Location = new Point(9, 785);
+            groupInformeOptimizacion.Name = "groupInformeOptimizacion";
+            groupInformeOptimizacion.Padding = new Padding(8);
+            groupInformeOptimizacion.Size = new Size(1112, 115);
+            groupInformeOptimizacion.TabIndex = 5;
+            groupInformeOptimizacion.TabStop = false;
+            groupInformeOptimizacion.Text = "Informe de optimización";
+            // 
+            // rtxInformeOptimizacion
+            // 
+            rtxInformeOptimizacion.Dock = DockStyle.Fill;
+            rtxInformeOptimizacion.Font = new Font("Consolas", 9F);
+            rtxInformeOptimizacion.Location = new Point(8, 32);
+            rtxInformeOptimizacion.Name = "rtxInformeOptimizacion";
+            rtxInformeOptimizacion.ReadOnly = true;
+            rtxInformeOptimizacion.Size = new Size(1096, 75);
+            rtxInformeOptimizacion.TabIndex = 0;
+            rtxInformeOptimizacion.Text = "";
+            // 
+            // tabPage5
+            // 
+            tabPage5.BackColor = SystemColors.GradientActiveCaption;
+            tabPage5.Controls.Add(btnCodigoEnsamblador);
+            tabPage5.Controls.Add(btnDescargarAsm);
+            tabPage5.Controls.Add(lblFuenteAsm);
+            tabPage5.Controls.Add(lblEnsambladorAsm);
+            tabPage5.Controls.Add(rtxFuenteAsm);
+            tabPage5.Controls.Add(rtxEnsambladorAsm);
+            tabPage5.Location = new Point(4, 34);
+            tabPage5.Name = "tabPage5";
+            tabPage5.Padding = new Padding(3);
+            tabPage5.Size = new Size(1136, 915);
+            tabPage5.TabIndex = 5;
+            tabPage5.Text = "Código Ensamblador";
+            // 
+            // btnCodigoEnsamblador
+            // 
+            btnCodigoEnsamblador.BackColor = SystemColors.ActiveCaption;
+            btnCodigoEnsamblador.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCodigoEnsamblador.ForeColor = SystemColors.ControlLightLight;
+            btnCodigoEnsamblador.Location = new Point(20, 15);
+            btnCodigoEnsamblador.Name = "btnCodigoEnsamblador";
+            btnCodigoEnsamblador.Size = new Size(393, 55);
+            btnCodigoEnsamblador.TabIndex = 0;
+            btnCodigoEnsamblador.Text = "Generar Código Ensamblador";
+            btnCodigoEnsamblador.UseVisualStyleBackColor = false;
+            // 
+            // btnDescargarAsm
+            // 
+            btnDescargarAsm.BackColor = SystemColors.ActiveCaption;
+            btnDescargarAsm.Enabled = false;
+            btnDescargarAsm.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDescargarAsm.ForeColor = SystemColors.ControlLightLight;
+            btnDescargarAsm.Location = new Point(448, 15);
+            btnDescargarAsm.Name = "btnDescargarAsm";
+            btnDescargarAsm.Size = new Size(200, 55);
+            btnDescargarAsm.TabIndex = 1;
+            btnDescargarAsm.Text = "Descargar";
+            btnDescargarAsm.UseVisualStyleBackColor = false;
+            // 
+            // lblFuenteAsm
+            // 
+            lblFuenteAsm.AutoSize = true;
+            lblFuenteAsm.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblFuenteAsm.Location = new Point(20, 85);
+            lblFuenteAsm.Name = "lblFuenteAsm";
+            lblFuenteAsm.Size = new Size(180, 32);
+            lblFuenteAsm.TabIndex = 2;
+            lblFuenteAsm.Text = "Código Fuente";
+            // 
+            // lblEnsambladorAsm
+            // 
+            lblEnsambladorAsm.AutoSize = true;
+            lblEnsambladorAsm.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblEnsambladorAsm.Location = new Point(580, 85);
+            lblEnsambladorAsm.Name = "lblEnsambladorAsm";
+            lblEnsambladorAsm.Size = new Size(252, 32);
+            lblEnsambladorAsm.TabIndex = 3;
+            lblEnsambladorAsm.Text = "Código Ensamblador";
+            // 
+            // rtxFuenteAsm
+            // 
+            rtxFuenteAsm.Location = new Point(20, 120);
+            rtxFuenteAsm.Name = "rtxFuenteAsm";
+            rtxFuenteAsm.ReadOnly = true;
+            rtxFuenteAsm.Size = new Size(540, 740);
+            rtxFuenteAsm.TabIndex = 4;
+            rtxFuenteAsm.Text = "";
+            // 
+            // rtxEnsambladorAsm
+            // 
+            rtxEnsambladorAsm.Font = new Font("Consolas", 10F);
+            rtxEnsambladorAsm.Location = new Point(580, 120);
+            rtxEnsambladorAsm.Name = "rtxEnsambladorAsm";
+            rtxEnsambladorAsm.ReadOnly = true;
+            rtxEnsambladorAsm.Size = new Size(530, 740);
+            rtxEnsambladorAsm.TabIndex = 5;
+            rtxEnsambladorAsm.Text = "";
             // 
             // Form1
             // 
@@ -1317,6 +1455,16 @@
             ((System.ComponentModel.ISupportInitialize)dgvTriplos).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvCuadruplos).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
+            tabPageOptimizacion.ResumeLayout(false);
+            tableLayoutOptimizacion.ResumeLayout(false);
+            panelAccionesOptimizacion.ResumeLayout(false);
+            groupCodigoTresDireccionesOpt.ResumeLayout(false);
+            groupCodigoPOpt.ResumeLayout(false);
+            groupNotacionPolacaOpt.ResumeLayout(false);
+            groupNotacionPolacaInversaOpt.ResumeLayout(false);
+            groupInformeOptimizacion.ResumeLayout(false);
+            tabPage5.ResumeLayout(false);
+            tabPage5.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -1416,5 +1564,12 @@
         private Label label7;
         private RichTextBox richTextBox6;
         private RichTextBox richTextBox2;
+        private TabPage tabPage5;
+        private Button btnCodigoEnsamblador;
+        private Button btnDescargarAsm;
+        private Label lblFuenteAsm;
+        private Label lblEnsambladorAsm;
+        private RichTextBox rtxFuenteAsm;
+        private RichTextBox rtxEnsambladorAsm;
     }
 }
