@@ -18,6 +18,8 @@ namespace AnalizadorLexico
         {
             InitializeComponent();
 
+            ConfigurarTablaMemoria();
+
             // Eventos de los botones que se conservan.
             btnCargar.Click += btnCargar_Click;
             btnEditar.Click += btnEditar_Click;
@@ -44,7 +46,10 @@ namespace AnalizadorLexico
             lstLineasPrograma.Height = rtxPrograma.Height;
 
             rtxPrograma.TextChanged += (s, e) =>
+            {
                 ActualizarNumerosLinea();
+                dgvMemoria.Rows.Clear();
+            };
 
             rtxPrograma.VScroll += (s, e) =>
                 SincronizarScroll();
@@ -118,7 +123,7 @@ namespace AnalizadorLexico
                 return;
 
             GeneradorCodigoEnsamblador generador = new();
-            string ensamblador = generador.Generar(_codigoIntermedioOptimizado, _semantico.TablaSimbolosFinal);
+            string ensamblador = generador.Generar(_codigoIntermedioOptimizado, _semantico.TablaSimbolosFinal, _sintactico.AstRoot);
 
             if (generador.Advertencias.Count > 0)
             {
@@ -155,12 +160,21 @@ namespace AnalizadorLexico
 
         private void btnGenerar_Click(object? sender, EventArgs e)
         {
-            EjecutarGeneracionIntermedia(true);
+            try
+            {
+                EjecutarGeneracionIntermedia(true);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Error en el código intermedio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                tabControl1.SelectedTab = tabPage4;
+            }
         }
 
         // Ejecuta léxico, sintáctico, semántico y código intermedio. Devuelve false si alguna etapa falla.
         private bool EjecutarGeneracionIntermedia(bool mostrarExito)
         {
+            dgvMemoria.Rows.Clear();
             if (string.IsNullOrWhiteSpace(rtxPrograma.Text))
             {
                 MessageBox.Show(
@@ -325,6 +339,7 @@ namespace AnalizadorLexico
             );
 
             MostrarTablaSimbolos();
+            MostrarMemoria();
 
             // ====================================================
             // 4. GENERAR LAS CINCO REPRESENTACIONES
@@ -466,6 +481,30 @@ namespace AnalizadorLexico
         // ========================================================
         // MOSTRAR TABLA DE SIMBOLOS
         // ========================================================
+
+        private void ConfigurarTablaMemoria()
+        {
+            dgvMemoria.AllowUserToAddRows = false;
+            dgvMemoria.AllowUserToDeleteRows = false;
+            dgvMemoria.ReadOnly = true;
+            dgvMemoria.RowHeadersVisible = false;
+            dgvMemoria.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvMemoria.Columns.Add("Variable", "Variable");
+            dgvMemoria.Columns.Add("Tipo", "Tipo");
+            dgvMemoria.Columns.Add("Ambito", "Ámbito");
+            dgvMemoria.Columns.Add("Direccion", "Dirección");
+            dgvMemoria.Columns.Add("Tamano", "Bytes");
+        }
+
+        private void MostrarMemoria()
+        {
+            dgvMemoria.Rows.Clear();
+            foreach (Simbolo simbolo in _semantico.TablaSimbolosFinal)
+            {
+                string ambito = simbolo.Funcion == null ? simbolo.Ambito : $"Función {simbolo.Funcion}";
+                dgvMemoria.Rows.Add(simbolo.Nombre, simbolo.Tipo, ambito, simbolo.Address, simbolo.Size);
+            }
+        }
 
         private void MostrarTablaSimbolos()
         {
@@ -890,6 +929,7 @@ namespace AnalizadorLexico
             object? sender,
             EventArgs e)
         {
+            dgvMemoria.Rows.Clear();
             // Validar errores lexicos.
             if (dgvErrores.Rows.Count > 0)
             {
@@ -938,10 +978,10 @@ namespace AnalizadorLexico
             }
 
             // Obtener tokens.
-            var (tokens, _, _) = _analizadorLexico.AnalizarPrograma(texto);
+            var (tokens, erroresLexicos, _) = _analizadorLexico.AnalizarPrograma(texto);
 
             // Generar el AST.
-            _sintactico.Analizar(tokens);
+            bool sintaxisValida = _sintactico.Analizar(tokens);
 
             _semantico.AstRoot = _sintactico.AstRoot;
 
@@ -977,6 +1017,8 @@ namespace AnalizadorLexico
             }
 
             MostrarTablaSimbolos();
+            if (valido && sintaxisValida && erroresLexicos.Count == 0)
+                MostrarMemoria();
 
             tabControl1.SelectedTab = tabPage3;
         }

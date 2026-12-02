@@ -144,6 +144,8 @@
             lblEnsambladorAsm = new Label();
             rtxFuenteAsm = new RichTextBox();
             rtxEnsambladorAsm = new RichTextBox();
+            dgvMemoria = new DataGridView();
+            lblMemoria = new Label();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSimbolos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvErrores).BeginInit();
@@ -173,6 +175,7 @@
             groupNotacionPolacaInversaOpt.SuspendLayout();
             groupInformeOptimizacion.SuspendLayout();
             tabPage5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvMemoria).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
@@ -1336,6 +1339,8 @@
             // tabPage5
             // 
             tabPage5.BackColor = SystemColors.GradientActiveCaption;
+            tabPage5.Controls.Add(dgvMemoria);
+            tabPage5.Controls.Add(lblMemoria);
             tabPage5.Controls.Add(btnCodigoEnsamblador);
             tabPage5.Controls.Add(btnDescargarAsm);
             tabPage5.Controls.Add(lblFuenteAsm);
@@ -1399,7 +1404,7 @@
             rtxFuenteAsm.Location = new Point(20, 120);
             rtxFuenteAsm.Name = "rtxFuenteAsm";
             rtxFuenteAsm.ReadOnly = true;
-            rtxFuenteAsm.Size = new Size(540, 740);
+            rtxFuenteAsm.Size = new Size(540, 460);
             rtxFuenteAsm.TabIndex = 4;
             rtxFuenteAsm.Text = "";
             // 
@@ -1412,7 +1417,25 @@
             rtxEnsambladorAsm.Size = new Size(530, 740);
             rtxEnsambladorAsm.TabIndex = 5;
             rtxEnsambladorAsm.Text = "";
-            // 
+            //
+            // dgvMemoria
+            //
+            dgvMemoria.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvMemoria.Location = new Point(20, 635);
+            dgvMemoria.Name = "dgvMemoria";
+            dgvMemoria.RowHeadersWidth = 62;
+            dgvMemoria.Size = new Size(540, 225);
+            dgvMemoria.TabIndex = 6;
+            //
+            // lblMemoria
+            //
+            lblMemoria.Font = new Font("Segoe UI", 8F);
+            lblMemoria.Location = new Point(20, 584);
+            lblMemoria.Name = "lblMemoria";
+            lblMemoria.Size = new Size(540, 48);
+            lblMemoria.TabIndex = 7;
+            lblMemoria.Text = "Direcciones y bytes estimados por el analizador, no del ensamblador.\r\nEn ensamblador, cada llamada usa su propia pila local.";
+            //
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -1465,6 +1488,7 @@
             groupInformeOptimizacion.ResumeLayout(false);
             tabPage5.ResumeLayout(false);
             tabPage5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvMemoria).EndInit();
             ResumeLayout(false);
         }
 
@@ -1571,5 +1595,7 @@
         private Label lblEnsambladorAsm;
         private RichTextBox rtxFuenteAsm;
         private RichTextBox rtxEnsambladorAsm;
+        private DataGridView dgvMemoria;
+        private Label lblMemoria;
     }
 }

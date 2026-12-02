@@ -13,6 +13,7 @@
         private int _siguienteIdAmbito;
         private int _siguienteIdSimbolo;
         private FirmaFuncion? _funcionActual;
+        private string? _nombreFuncionActual;
         public List<string> Errores { get; private set; } = new();
         public List<string> DebugLog { get; private set; } = new();
         public List<Simbolo> TablaSimbolosFinal { get; private set; } = new();
@@ -31,6 +32,7 @@
             _tablaSimbolos.Clear();
             _funciones.Clear();
             _funcionActual = null;
+            _nombreFuncionActual = null;
             TablaSimbolosFinal.Clear();
             _ambitos.Clear();
             _ambitoActual = null;
@@ -140,7 +142,9 @@
                 _funciones[nombre] = firma;
 
             FirmaFuncion? funcionAnterior = _funcionActual;
+            string? nombreFuncionAnterior = _nombreFuncionActual;
             _funcionActual = firma;
+            _nombreFuncionActual = nombre;
             EnterScope();
             foreach ((string parametro, string tipo) in firma.Parametros)
                 RegistrarSimbolo(parametro, tipo, string.Empty, TokenActual.linea);
@@ -150,6 +154,7 @@
             Consumir("CD2", "Se esperaba '}' al cerrar el cuerpo de la función");
             ExitScope();
             _funcionActual = funcionAnterior;
+            _nombreFuncionActual = nombreFuncionAnterior;
         }
 
         private void ParseDeclaracionENT()
@@ -1048,7 +1053,8 @@
                 Linea = linea,
                 Address = address,
                 Size = size,
-                Ambito = _ambitoActual?.Padre is null ? "Global" : "Local"
+                Ambito = _ambitoActual?.Padre is null ? "Global" : "Local",
+                Funcion = _nombreFuncionActual
             };
 
             _tablaSimbolos[(_ambitoActual?.Id ?? 0, id)] = simbolo;
@@ -1319,5 +1325,6 @@
         public int Address { get; set; }
         public int Size { get; set; }
         public string Ambito { get; set; } = "Global";
+        public string? Funcion { get; set; }
     }
 }

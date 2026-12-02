@@ -25,6 +25,12 @@ namespace AnalizadorLexico
 
             LogOptimizacion.Clear();
 
+            if (codigo.Any(c => c.Operador is "FUNC_BEGIN" or "CALL"))
+            {
+                LogOptimizacion.Add("No se aplicaron optimizaciones: las funciones requieren conservar el orden y los efectos de las llamadas.");
+                return codigo;
+            }
+
             // 2. CAMBIO DE ORDEN: Primero Bucles, luego Locales
             AplicarOptimizacionesBucles(codigo);       // <-- Se mueve aquí
             AplicarOptimizacionesGlobales(codigo);

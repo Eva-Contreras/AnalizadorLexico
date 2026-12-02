@@ -77,9 +77,10 @@ namespace AnalizadorLexico
                 AgregarCuadruplo("GOTO", string.Empty, string.Empty, finFunciones);
                 foreach (FunctionNode funcion in funciones)
                 {
-                    AgregarCuadruplo("LABEL", string.Empty, string.Empty, funcion.Nombre);
+                    AgregarCuadruplo("FUNC_BEGIN", string.Empty, string.Empty, funcion.Nombre);
                     EmitirSentencias(funcion.Cuerpo.Statements);
                     AgregarCuadruplo("RETURN", string.Empty, string.Empty, string.Empty);
+                    AgregarCuadruplo("FUNC_END", string.Empty, string.Empty, funcion.Nombre);
                 }
                 AgregarCuadruplo("LABEL", string.Empty, string.Empty, finFunciones);
             }
@@ -169,10 +170,7 @@ namespace AnalizadorLexico
                         EmitirExpresion(llamada);
                         break;
                     case FunctionNode funcion:
-                        AgregarCuadruplo("LABEL", string.Empty, string.Empty, funcion.Nombre);
-                        EmitirSentencias(funcion.Cuerpo.Statements);
-                        AgregarCuadruplo("RETURN", string.Empty, string.Empty, string.Empty);
-                        break;
+                        throw new InvalidOperationException($"La función '{funcion.Nombre}' debe declararse en el nivel principal.");
                     default:
                         throw new InvalidOperationException($"No se puede generar IR para el nodo {sentencia.GetType().Name}.");
                 }
@@ -202,6 +200,12 @@ namespace AnalizadorLexico
                     return temporalUnario;
                 case BinaryExpressionNode binaria:
                     string izquierda = EmitirExpresion(binaria.Izquierda);
+                    if (binaria.Izquierda is IdentifierNode && ContieneLlamada(binaria.Derecha))
+                    {
+                        string copia = NuevaTemporal();
+                        AgregarCuadruplo("=", izquierda, string.Empty, copia);
+                        izquierda = copia;
+                    }
                     string derecha = EmitirExpresion(binaria.Derecha);
                     string temporal = NuevaTemporal();
                     AgregarCuadruplo(binaria.Operador, izquierda, derecha, temporal);
@@ -219,6 +223,14 @@ namespace AnalizadorLexico
                     throw new InvalidOperationException($"No se puede generar IR para la expresión {expresion?.GetType().Name ?? "nula"}.");
             }
         }
+
+        private static bool ContieneLlamada(ExpressionNode? expresion) => expresion switch
+        {
+            CallNode => true,
+            BinaryExpressionNode binaria => ContieneLlamada(binaria.Izquierda) || ContieneLlamada(binaria.Derecha),
+            UnaryExpressionNode unaria => ContieneLlamada(unaria.Operando),
+            _ => false
+        };
 
         private void GenerarCodigoPDesdeCuadruplos()
         {
@@ -280,6 +292,12 @@ namespace AnalizadorLexico
                         if (!string.IsNullOrEmpty(instruccion.Argumento1)) CargarOperando(instruccion.Argumento1);
                         _codigoP.Add("ret");
                         break;
+                    case "FUNC_BEGIN":
+                        _codigoP.Add($"func {instruccion.Resultado}");
+                        break;
+                    case "FUNC_END":
+                        _codigoP.Add($"endfunc {instruccion.Resultado}");
+                        break;
                     case "CLEAR":
                         _codigoP.Add("clr");
                         break;
@@ -319,10 +337,10 @@ namespace AnalizadorLexico
                     _notacionPrefija.Add($"{instruccion.Operador} {instruccion.Argumento1} {instruccion.Resultado}");
                     _notacionPostfija.Add($"{instruccion.Argumento1} {instruccion.Operador} {instruccion.Resultado}");
                 }
-                else if (instruccion.Operador == "LABEL")
+                else if (instruccion.Operador == "LABEL" || instruccion.Operador == "FUNC_BEGIN" || instruccion.Operador == "FUNC_END")
                 {
-                    _notacionPrefija.Add($"LABEL {instruccion.Resultado}");
-                    _notacionPostfija.Add($"{instruccion.Resultado} LABEL");
+                    _notacionPrefija.Add($"{instruccion.Operador} {instruccion.Resultado}");
+                    _notacionPostfija.Add($"{instruccion.Resultado} {instruccion.Operador}");
                 }
                 else if (instruccion.Operador == "GOTO")
                 {
@@ -496,7 +514,8 @@ namespace AnalizadorLexico
             {
                 "=", "NEG", "NOT", "POS", "+", "-", "*", "/", "%", "^",
                 ">", "<", ">=", "<=", "==", "!=", "AND", "OR",
-                "LABEL", "GOTO", "IF_FALSE", "IF_TRUE", "READ", "PRINT", "PARAM", "CALL", "RETURN", "CLEAR", "LOCATE"
+                "LABEL", "GOTO", "IF_FALSE", "IF_TRUE", "READ", "PRINT", "PARAM", "CALL", "RETURN", "CLEAR", "LOCATE",
+                "FUNC_BEGIN", "FUNC_END"
             };
 
             foreach (Cuadruplo instruccion in instrucciones)
@@ -618,6 +637,10 @@ namespace AnalizadorLexico
                     string condicion = c.Operador == "IF_FALSE" ? "ifFalse" : "ifTrue";
                     _codigoTresDireccionesCuadruplos.Add($"{condicion} {c.Argumento1} goto {c.Resultado}");
                 }
+                else if (c.Operador == "FUNC_BEGIN" || c.Operador == "FUNC_END")
+                {
+                    _codigoTresDireccionesCuadruplos.Add($"{c.Operador.ToLowerInvariant()} {c.Resultado}");
+                }
                 else if (c.Operador == "PARAM")
                 {
                     _codigoTresDireccionesCuadruplos.Add($"param {c.Argumento1} #{c.Argumento2}");
@@ -670,6 +693,10 @@ namespace AnalizadorLexico
                 else if (t.Operador == "IF_FALSE" || t.Operador == "IF_TRUE")
                 {
                     instruccion = $"{(t.Operador == "IF_FALSE" ? "ifFalse" : "ifTrue")} {t.Argumento1} goto {t.Resultado}";
+                }
+                else if (t.Operador == "FUNC_BEGIN" || t.Operador == "FUNC_END")
+                {
+                    instruccion = $"{t.Operador.ToLowerInvariant()} {t.Resultado}";
                 }
                 else if (t.Operador == "PARAM")
                 {

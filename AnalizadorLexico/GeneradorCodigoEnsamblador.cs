@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 namespace AnalizadorLexico
 {
     // Traduce cuádruplos optimizados a ensamblador TASM (8086, modelo SMALL, enteros de 16 bits).
-    public class GeneradorCodigoEnsamblador
+    public partial class GeneradorCodigoEnsamblador
     {
         private static readonly Regex EnteroRegex = new(@"^-?\d+$", RegexOptions.Compiled);
         private static readonly Regex IdentificadorRegex = new(@"^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.Compiled);
@@ -23,7 +23,7 @@ namespace AnalizadorLexico
 
         public List<string> Advertencias { get; } = new();
 
-        public string Generar(IEnumerable<Cuadruplo> cuadruplos, IEnumerable<Simbolo> tablaSimbolos)
+        public string Generar(IEnumerable<Cuadruplo> cuadruplos, IEnumerable<Simbolo> tablaSimbolos, ProgramNode? programa = null)
         {
             ArgumentNullException.ThrowIfNull(cuadruplos);
             ArgumentNullException.ThrowIfNull(tablaSimbolos);
@@ -38,12 +38,21 @@ namespace AnalizadorLexico
             _usaLeer = false;
             _contadorComparaciones = 0;
 
-            foreach (Simbolo simbolo in tablaSimbolos)
-                _tipos[simbolo.Nombre] = simbolo.Tipo;
+            List<Cuadruplo> instrucciones = cuadruplos.ToList();
+            List<Simbolo> simbolos = tablaSimbolos.ToList();
+            bool tieneFunciones = instrucciones.Any(c => c.Operador == "FUNC_BEGIN");
+            foreach (Simbolo simbolo in simbolos)
+                if (!tieneFunciones || simbolo.Funcion == null)
+                    _tipos[simbolo.Nombre] = simbolo.Tipo;
 
-            foreach (Cuadruplo c in cuadruplos)
+            if (!PrepararMarcos(programa, instrucciones, simbolos))
+                return string.Empty;
+
+            foreach (Cuadruplo c in instrucciones)
                 Traducir(c);
 
+            if (tieneFunciones)
+                ValidarNombresEnsamblador();
             return ConstruirPrograma();
         }
 
@@ -54,25 +63,25 @@ namespace AnalizadorLexico
                 case "=":
                     if (!Validar(c, c.Argumento1)) return;
                     Registrar(c.Argumento1, c.Resultado);
-                    Emitir(c, $"MOV AX, {c.Argumento1}", $"MOV {c.Resultado}, AX");
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", $"MOV {Operando(c.Resultado)}, AX");
                     break;
 
                 case "NEG":
                     if (!Validar(c, c.Argumento1)) return;
                     Registrar(c.Argumento1, c.Resultado);
-                    Emitir(c, $"MOV AX, {c.Argumento1}", "NEG AX", $"MOV {c.Resultado}, AX");
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", "NEG AX", $"MOV {Operando(c.Resultado)}, AX");
                     break;
 
                 case "NOT":
                     if (!Validar(c, c.Argumento1)) return;
                     Registrar(c.Argumento1, c.Resultado);
-                    Emitir(c, $"MOV AX, {c.Argumento1}", "XOR AX, 1", $"MOV {c.Resultado}, AX");
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", "XOR AX, 1", $"MOV {Operando(c.Resultado)}, AX");
                     break;
 
                 case "POS":
                     if (!Validar(c, c.Argumento1)) return;
                     Registrar(c.Argumento1, c.Resultado);
-                    Emitir(c, $"MOV AX, {c.Argumento1}", $"MOV {c.Resultado}, AX");
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", $"MOV {Operando(c.Resultado)}, AX");
                     break;
 
                 case "+" when EsConcatenacion(c):
@@ -83,30 +92,30 @@ namespace AnalizadorLexico
                 case "-":
                     if (!Validar(c, c.Argumento1, c.Argumento2)) return;
                     Registrar(c.Argumento1, c.Argumento2, c.Resultado);
-                    Emitir(c, $"MOV AX, {c.Argumento1}",
-                        $"{(c.Operador == "+" ? "ADD" : "SUB")} AX, {c.Argumento2}",
-                        $"MOV {c.Resultado}, AX");
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}",
+                        $"{(c.Operador == "+" ? "ADD" : "SUB")} AX, {Operando(c.Argumento2)}",
+                        $"MOV {Operando(c.Resultado)}, AX");
                     break;
 
                 case "*":
                     if (!Validar(c, c.Argumento1, c.Argumento2)) return;
                     Registrar(c.Argumento1, c.Argumento2, c.Resultado);
-                    Emitir(c, $"MOV AX, {c.Argumento1}", $"MOV BX, {c.Argumento2}", "IMUL BX", $"MOV {c.Resultado}, AX");
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", $"MOV BX, {Operando(c.Argumento2)}", "IMUL BX", $"MOV {Operando(c.Resultado)}, AX");
                     break;
 
                 case "/":
                 case "%":
                     if (!Validar(c, c.Argumento1, c.Argumento2)) return;
                     Registrar(c.Argumento1, c.Argumento2, c.Resultado);
-                    Emitir(c, $"MOV AX, {c.Argumento1}", "CWD", $"MOV BX, {c.Argumento2}", "IDIV BX",
-                        $"MOV {c.Resultado}, {(c.Operador == "/" ? "AX" : "DX")}");
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", "CWD", $"MOV BX, {Operando(c.Argumento2)}", "IDIV BX",
+                        $"MOV {Operando(c.Resultado)}, {(c.Operador == "/" ? "AX" : "DX")}");
                     break;
 
                 case "AND":
                 case "OR":
                     if (!Validar(c, c.Argumento1, c.Argumento2)) return;
                     Registrar(c.Argumento1, c.Argumento2, c.Resultado);
-                    Emitir(c, $"MOV AX, {c.Argumento1}", $"{c.Operador} AX, {c.Argumento2}", $"MOV {c.Resultado}, AX");
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", $"{c.Operador} AX, {Operando(c.Argumento2)}", $"MOV {Operando(c.Resultado)}, AX");
                     break;
 
                 case ">":
@@ -137,7 +146,48 @@ namespace AnalizadorLexico
                     if (EnteroRegex.IsMatch(c.Argumento1)) { NoSoportada(c, "no se puede leer sobre una constante"); return; }
                     Registrar(c.Argumento1);
                     _usaLeer = true;
-                    Emitir(c, "CALL LEER_NUM", $"MOV {c.Argumento1}, AX");
+                    Emitir(c, "CALL LEER_NUM", $"MOV {Operando(c.Argumento1)}, AX");
+                    break;
+
+                case "FUNC_BEGIN":
+                    _marcoActual = _marcos[c.Resultado];
+                    _codigo.Add($"{_marcoActual.Etiqueta}:");
+                    Emitir(c, "PUSH BP", "MOV BP, SP");
+                    if (_marcoActual.BytesLocales > 0) _codigo.Add($"    SUB SP, {_marcoActual.BytesLocales}");
+                    break;
+
+                case "FUNC_END":
+                    _marcoActual = null;
+                    break;
+
+                case "PARAM":
+                    if (!Validar(c, c.Argumento1)) return;
+                    Registrar(c.Argumento1);
+                    Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", "PUSH AX");
+                    break;
+
+                case "CALL":
+                    if (!_marcos.TryGetValue(c.Argumento1, out MarcoFuncion? funcion) ||
+                        !int.TryParse(c.Argumento2, out int cantidad) || cantidad != funcion.Parametros)
+                    {
+                        NoSoportada(c, "llamada o cantidad de parámetros inválida");
+                        return;
+                    }
+                    Registrar(c.Resultado);
+                    Emitir(c, $"CALL {funcion.Etiqueta}");
+                    if (cantidad > 0) _codigo.Add($"    ADD SP, {cantidad * 2}");
+                    _codigo.Add($"    MOV {Operando(c.Resultado)}, AX");
+                    break;
+
+                case "RETURN":
+                    if (_marcoActual == null) { NoSoportada(c, "retorno fuera de una función"); return; }
+                    if (!string.IsNullOrEmpty(c.Argumento1))
+                    {
+                        if (!Validar(c, c.Argumento1)) return;
+                        Registrar(c.Argumento1);
+                        Emitir(c, $"MOV AX, {Operando(c.Argumento1)}", "MOV SP, BP", "POP BP", "RET");
+                    }
+                    else Emitir(c, "MOV SP, BP", "POP BP", "RET");
                     break;
 
                 case "PRINT":
@@ -203,7 +253,7 @@ namespace AnalizadorLexico
                 {
                     Registrar(parte);
                     _usaImprimir = true;
-                    instrucciones.Add($"MOV AX, {parte}");
+                    instrucciones.Add($"MOV AX, {Operando(parte)}");
                     instrucciones.Add("CALL IMPRIMIR_NUM");
                 }
             }
@@ -240,11 +290,11 @@ namespace AnalizadorLexico
             string fin = $"CMP_FIN{++_contadorComparaciones}";
 
             Emitir(c,
-                $"MOV AX, {c.Argumento1}",
-                $"CMP AX, {c.Argumento2}",
-                $"MOV {c.Resultado}, 1",
+                $"MOV AX, {Operando(c.Argumento1)}",
+                $"CMP AX, {Operando(c.Argumento2)}",
+                $"MOV {Operando(c.Resultado)}, 1",
                 $"{salto} {fin}",
-                $"MOV {c.Resultado}, 0");
+                $"MOV {Operando(c.Resultado)}, 0");
             _codigo.Add($"{fin}:");
         }
 
@@ -257,7 +307,7 @@ namespace AnalizadorLexico
             string omitir = $"CMP_FIN{++_contadorComparaciones}";
             string saltoOmitir = c.Operador == "IF_TRUE" ? "JE" : "JNE";
             Emitir(c,
-                $"MOV AX, {c.Argumento1}",
+                $"MOV AX, {Operando(c.Argumento1)}",
                 "CMP AX, 0",
                 $"{saltoOmitir} {omitir}",
                 $"JMP {c.Resultado}");
@@ -290,7 +340,8 @@ namespace AnalizadorLexico
                     return false;
                 }
 
-                if (_tipos.TryGetValue(operando, out string? tipo) && tipo != "ENT")
+                if ((_marcoActual == null || !_marcoActual.Desplazamientos.ContainsKey(operando)) &&
+                    _tipos.TryGetValue(operando, out string? tipo) && tipo != "ENT")
                 {
                     NoSoportada(c, $"el tipo '{tipo}' de '{operando}' aún no está soportado");
                     return false;
@@ -298,6 +349,7 @@ namespace AnalizadorLexico
             }
 
             if (!string.IsNullOrEmpty(c.Resultado) &&
+                (_marcoActual == null || !_marcoActual.Desplazamientos.ContainsKey(c.Resultado)) &&
                 _tipos.TryGetValue(c.Resultado, out string? tipoResultado) && tipoResultado != "ENT")
             {
                 NoSoportada(c, $"el tipo '{tipoResultado}' de '{c.Resultado}' aún no está soportado");
@@ -311,7 +363,8 @@ namespace AnalizadorLexico
         {
             foreach (string operando in operandos)
             {
-                if (!string.IsNullOrEmpty(operando) && IdentificadorRegex.IsMatch(operando) && !_variables.Contains(operando))
+                if (!string.IsNullOrEmpty(operando) && IdentificadorRegex.IsMatch(operando) &&
+                    (_marcoActual == null || !_marcoActual.Desplazamientos.ContainsKey(operando)) && !_variables.Contains(operando))
                     _variables.Add(operando);
             }
         }
