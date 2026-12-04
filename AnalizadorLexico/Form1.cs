@@ -501,8 +501,7 @@ namespace AnalizadorLexico
             dgvMemoria.Rows.Clear();
             foreach (Simbolo simbolo in _semantico.TablaSimbolosFinal)
             {
-                string ambito = simbolo.Funcion == null ? simbolo.Ambito : $"Función {simbolo.Funcion}";
-                dgvMemoria.Rows.Add(simbolo.Nombre, simbolo.Tipo, ambito, simbolo.Address, simbolo.Size);
+                dgvMemoria.Rows.Add(simbolo.Nombre, simbolo.Tipo, simbolo.Ambito, simbolo.Address, simbolo.Size);
             }
         }
 
