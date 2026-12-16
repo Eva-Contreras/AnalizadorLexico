@@ -1,4 +1,4 @@
-﻿namespace AnalizadorLexico
+﻿namespace CompiladorCC
 {
     public class AnalizadorSintactico
     {

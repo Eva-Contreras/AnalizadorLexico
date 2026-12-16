@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace AnalizadorLexico
+namespace CompiladorCC
 {
     public partial class Form1 : Form
     {
@@ -17,6 +17,7 @@ namespace AnalizadorLexico
         public Form1()
         {
             InitializeComponent();
+            Text = "Compilador CC";
 
             ConfigurarTablaMemoria();
 

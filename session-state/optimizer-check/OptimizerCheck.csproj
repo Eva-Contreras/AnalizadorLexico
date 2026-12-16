@@ -7,6 +7,6 @@
 	<Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-	<ProjectReference Include="..\..\AnalizadorLexico\AnalizadorLexico.csproj" />
+	<ProjectReference Include="..\..\CompiladorCC\CompiladorCC.csproj" />
   </ItemGroup>
 </Project>

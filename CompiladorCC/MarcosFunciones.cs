@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace AnalizadorLexico
+namespace CompiladorCC
 {
     public partial class GeneradorCodigoEnsamblador
     {

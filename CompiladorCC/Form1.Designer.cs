@@ -1,4 +1,4 @@
-﻿namespace AnalizadorLexico
+﻿namespace CompiladorCC
 {
     partial class Form1
     {
@@ -474,7 +474,7 @@
             // pictureBox1
             // 
             pictureBox1.BorderStyle = BorderStyle.FixedSingle;
-            pictureBox1.Image = global::AnalizadorLexico.Properties.Resources.Logo;
+            pictureBox1.Image = global::CompiladorCC.Properties.Resources.Logo;
             pictureBox1.Location = new Point(59, 10);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(82, 75);
@@ -603,7 +603,7 @@
             // pictureBox2
             // 
             pictureBox2.BorderStyle = BorderStyle.FixedSingle;
-            pictureBox2.Image = global::AnalizadorLexico.Properties.Resources.Logo;
+            pictureBox2.Image = global::CompiladorCC.Properties.Resources.Logo;
             pictureBox2.Location = new Point(13, 8);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(93, 87);
@@ -848,7 +848,7 @@
             // pictureBox3
             // 
             pictureBox3.BorderStyle = BorderStyle.FixedSingle;
-            pictureBox3.Image = global::AnalizadorLexico.Properties.Resources.Logo;
+            pictureBox3.Image = global::CompiladorCC.Properties.Resources.Logo;
             pictureBox3.Location = new Point(17, 17);
             pictureBox3.Name = "pictureBox3";
             pictureBox3.Size = new Size(82, 75);
@@ -1148,7 +1148,7 @@
             // pictureBox4
             // 
             pictureBox4.BorderStyle = BorderStyle.FixedSingle;
-            pictureBox4.Image = global::AnalizadorLexico.Properties.Resources.Logo;
+            pictureBox4.Image = global::CompiladorCC.Properties.Resources.Logo;
             pictureBox4.Location = new Point(8, 8);
             pictureBox4.Name = "pictureBox4";
             pictureBox4.Size = new Size(82, 75);

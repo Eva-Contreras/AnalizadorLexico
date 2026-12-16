@@ -1,12 +1,12 @@
 ﻿using Microsoft.Data.SqlClient;
 
-namespace AnalizadorLexico
+namespace CompiladorCC
 {
     public class AnalizadorLexico
     {
-        // Cadena de conexión
-        //protected string connectionString = "Server=Eva;Database=AnalizadorLexico;Trusted_Connection=True;TrustServerCertificate=True;";
-        protected string connectionString = "Server=tcp:Anapaula,1433;Database=AnalizadorLexico;Trusted_Connection=True;TrustServerCertificate=True;";
+        protected string connectionString =
+            Environment.GetEnvironmentVariable("COMPILADORCC_SQL_CONNECTION_STRING")
+            ?? "Server=(localdb)\\MSSQLLocalDB;Database=CompiladorCC;Trusted_Connection=True;TrustServerCertificate=True;";
 
         private static readonly Dictionary<char, string> simbolos = new()
         {

@@ -1,4 +1,4 @@
-namespace AnalizadorLexico
+namespace CompiladorCC
 {
     public abstract class AstNode { }
 
