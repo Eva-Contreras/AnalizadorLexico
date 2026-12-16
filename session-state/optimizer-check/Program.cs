@@ -1,4 +1,4 @@
-using AnalizadorLexico;
+using CompiladorCC;
 
 static Cuadruplo Q(string op, string a = "", string b = "", string r = "") => new() { Operador = op, Argumento1 = a, Argumento2 = b, Resultado = r };
 static void Check(bool condition, string message) { if (!condition) throw new Exception(message); }

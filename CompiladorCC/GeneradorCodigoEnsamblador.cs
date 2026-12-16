@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace AnalizadorLexico
+namespace CompiladorCC
 {
     // Traduce cuádruplos optimizados a ensamblador TASM (8086, modelo SMALL, enteros de 16 bits).
     public partial class GeneradorCodigoEnsamblador

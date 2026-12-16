@@ -1,4 +1,4 @@
-namespace AnalizadorLexico
+namespace CompiladorCC
 {
     internal static class Program
     {

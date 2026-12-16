@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace AnalizadorLexico
+namespace CompiladorCC
 {
     public class Cuadruplo
     {

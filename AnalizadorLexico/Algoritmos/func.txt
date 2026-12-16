@@ -1,0 +1,11 @@
+FUNCION Sumar(ENT num1, ENT num2) {
+    ENT suma = 0;
+    suma = num1 + num2;
+    RETORNAR (suma);
+}
+
+ENT valor1 = 10;
+ENT valor2 = 20;
+ENT resultado = 0;
+resultado = Sumar(valor1, valor2);
+imprimir (resultado);
