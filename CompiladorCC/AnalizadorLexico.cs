@@ -6,7 +6,7 @@ namespace CompiladorCC
     {
         protected string connectionString =
             Environment.GetEnvironmentVariable("COMPILADORCC_SQL_CONNECTION_STRING")
-            ?? "Server=(localdb)\\MSSQLLocalDB;Database=CompiladorCC;Trusted_Connection=True;TrustServerCertificate=True;";
+            ?? "Server=tcp:Anapaula,1433;Database=AnalizadorLexico;Trusted_Connection=True;TrustServerCertificate=True;";
 
         private static readonly Dictionary<char, string> simbolos = new()
         {

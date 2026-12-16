@@ -6,17 +6,17 @@ Compilador didáctico para el lenguaje CC. Incluye análisis léxico, sintáctic
 
 - Windows 10 o posterior.
 - .NET 10 SDK.
-- SQL Server LocalDB, SQL Server Express o una instancia compatible.
+- SQL Server Express (o una instancia compatible) accesible como `tcp:Anapaula,1433`.
 - SQL Server Management Studio (SSMS) para ejecutar el script de inicialización.
 
 ## Preparar la base de datos
 
-1. Abre `scripts.sql` en SSMS y ejecútalo contra la instancia de SQL Server que usarás. El script crea la base `CompiladorCC` si no existe, crea la tabla de transiciones léxicas y carga sus datos.
-2. De forma predeterminada, la aplicación se conecta a `(localdb)\MSSQLLocalDB` usando autenticación de Windows.
+1. Abre `scripts.sql` en SSMS y ejecútalo contra la instancia `tcp:Anapaula,1433`. El script crea la base `AnalizadorLexico` si no existe, crea la tabla de transiciones léxicas y carga sus datos.
+2. De forma predeterminada, la aplicación se conecta a `tcp:Anapaula,1433` y a la base `AnalizadorLexico`, usando autenticación de Windows.
 3. Para usar otra instancia, define `COMPILADORCC_SQL_CONNECTION_STRING` antes de iniciar la aplicación. Por ejemplo, en PowerShell:
 
    ```powershell
-   $env:COMPILADORCC_SQL_CONNECTION_STRING = "Server=localhost;Database=CompiladorCC;Trusted_Connection=True;TrustServerCertificate=True;"
+   $env:COMPILADORCC_SQL_CONNECTION_STRING = "Server=localhost;Database=AnalizadorLexico;Trusted_Connection=True;TrustServerCertificate=True;"
    ```
 
 El script vuelve a cargar los datos de la tabla `dbo.AnalizadorLexico` cada vez que se ejecuta. No elimina ni recrea la base de datos.

@@ -1,10 +1,10 @@
--- CompiladorCC lexical transition database. Re-running resets only dbo.AnalizadorLexico.
-IF DB_ID(N'CompiladorCC') IS NULL
+-- CompiladorCC lexical transition data. Re-running resets only dbo.AnalizadorLexico.
+IF DB_ID(N'AnalizadorLexico') IS NULL
 BEGIN
-    CREATE DATABASE [CompiladorCC];
+    CREATE DATABASE [AnalizadorLexico];
 END;
 GO
-USE [CompiladorCC];
+USE [AnalizadorLexico];
 GO
 IF OBJECT_ID(N'dbo.AnalizadorLexico', N'U') IS NULL
 BEGIN
