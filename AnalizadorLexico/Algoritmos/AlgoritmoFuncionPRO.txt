@@ -1,0 +1,20 @@
+FUNCION CalcularSuma(ENT valorA, ENT valorB) {
+    ENT resultadoLocal = 0;
+    resultadoLocal = valorA + valorB;
+    RETORNAR (resultadoLocal);
+}
+
+ENT A = 0;
+ENT B = 0;
+ENT R = 0;
+
+IMPRIMIR ("Ingresa el primer numero:");
+LEER (A);
+
+IMPRIMIR ("Ingresa el segundo numero:");
+LEER (B);
+
+R = CalcularSuma(A, B);
+
+IMPRIMIR ("El resultado es: ");
+IMPRIMIR (R);

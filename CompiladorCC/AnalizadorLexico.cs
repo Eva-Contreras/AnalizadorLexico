@@ -4,7 +4,8 @@ namespace CompiladorCC
 {
     public class AnalizadorLexico
     {
-        protected string connectionString = "Server=tcp:Anapaula,1433;Database=AnalizadorLexico;Trusted_Connection=True;TrustServerCertificate=True;";
+        protected string connectionString = "Server=EVA;Database=AnalizadorLexico;Integrated Security=True;TrustServerCertificate=True;";
+        //protected string connectionString = "Server=Anapaula;Database=AnalizadorLexico;Integrated Security=True;TrustServerCertificate=True;";
 
         private static readonly Dictionary<char, string> simbolos = new()
         {
